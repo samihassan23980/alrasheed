@@ -1,0 +1,45 @@
+"use client";
+
+import { useState } from "react";
+import { searchProductsByName } from "@/lib/firestore/products/search";
+
+export default function SearchPage() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const handleSearch = async (e) => {
+    const term = e.target.value;
+    setSearchTerm(term);
+
+    if (term.length < 2) {
+      setResults([]);
+      return;
+    }
+
+    setLoading(true);
+    const res = await searchProductsByName(term);
+    setResults(res);
+    setLoading(false);
+  };
+
+  return (
+    <section className="p-4 md:p-10 max-w-[1300px] mx-auto">
+      <input
+        type="text"
+        value={searchTerm}
+        onChange={handleSearch}
+        placeholder="Search for a product..."
+        className="border border-gray-300 rounded px-4 py-2 w-full mb-5 focus:outline-none focus:border-black"
+      />
+
+      {loading && <p className="text-center text-gray-500">Loading...</p>}
+
+      {!loading && searchTerm.length > 1 && results.length === 0 && (
+        <p className="text-center text-red-500 font-medium">No results found</p>
+      )}
+
+      {results.length > 0 && <ProductsGridView products={results} />}
+    </section>
+  );
+}

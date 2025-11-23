@@ -1,0 +1,62 @@
+import { getCollection } from "@/lib/firestore/collections/read_server";
+
+export async function generateMetadata({ params }) {
+    console.log("📦 Dynamic Route Params:", params); // 🔍 Logs route param
+
+  const { collectionId } = params;
+  const collection = await getCollection({ id: collectionId });
+
+  return {
+    title: collection ? `${collection.title} | Collection` : "Collection Not Found",
+    description: collection?.subTitle ?? "This collection does not exist.",
+    openGraph: {
+      images: collection?.imageBase64 ? [collection.imageBase64] : [],
+    },
+  };
+}
+
+export default async function Page({ params }) {
+  const { collectionId } = params;
+  const collection = await getCollection({ id: collectionId });
+
+  if (!collection) {
+      console.log("✅ Collection Data:", collection); // 🔍 Logs full collection
+
+    return (
+      <main className="flex justify-center items-center h-[60vh]">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold">Collection Not Found</h1>
+          <p className="text-gray-500 mt-2">The collection you're looking for doesn't exist.</p>
+        </div>
+      </main>
+    );
+  }
+    console.log("✅ Collection Data:", collection); // 🔍 Logs full collection
+
+
+  return (
+    <main className="flex justify-center p-5 md:px-10 md:py-5 w-full">
+      <div className="flex flex-col gap-6 max-w-[900px] p-5">
+        <div className="w-full flex justify-center">
+          <img className="h-[110px]" src={collection?.imageBase64} alt="" />
+        </div>
+        <h1 className="text-center font-semibold text-4xl">
+          {collection.title}
+        </h1>
+        <h1 className="text-center text-gray-500">{collection.subTitle}</h1>
+
+        {collection.products?.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 justify-self-center justify-center items-center gap-4 md:gap-5">
+            {collection.products.map((productId) => (
+              <Product productId={productId} key={productId} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center text-gray-400 py-10 text-xl">
+            🕒 Coming Soon
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}

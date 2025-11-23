@@ -1,0 +1,15 @@
+"use client"
+
+import { Menu } from "lucide-react"
+
+export default function Header(){
+    return(
+        <section className="bg-white shadow-sm px-4 py-4">
+            <div>
+                 <Menu/>
+            </div>
+        <h1 className="text-xl font-semibold">Dashboard</h1>
+</section>
+
+    )
+}

@@ -1,0 +1,42 @@
+"use client";
+
+export default function Announcement() {
+  return (
+    <div className="bg-black overflow-hidden py-3.5">
+      <div className="relative flex w-[200%] animate-slide-right">
+        {/* First set */}
+        <div className="flex gap-85 w-full">
+          <h1 className="text-white text-lg sm:text-sm">
+            FREE SHIPPING Over Order Rs.4999
+          </h1>
+          <h1 className="text-white text-lg sm:text-sm hidden sm:block">
+            FREE SHIPPING Over Order Rs.4999
+          </h1>
+        </div>
+        {/* Duplicate for seamless loop */}
+        <div className="flex gap-85 w-full">
+          <h1 className="text-white text-lg sm:text-md">
+            FREE SHIPPING Over Order Rs.4999
+          </h1>
+          <h1 className="text-white text-lg sm:text-md hidden sm:block">
+            FREE SHIPPING Over Order Rs.4999
+          </h1>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes slide-right {
+          0% {
+            transform: translateX(-50%);
+          }
+          100% {
+            transform: translateX(0%);
+          }
+        }
+        .animate-slide-right {
+          animation: slide-right 10s linear infinite;
+        }
+      `}</style>
+    </div>
+  );
+}

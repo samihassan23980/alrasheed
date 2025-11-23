@@ -1,0 +1,27 @@
+import {
+  getFeaturedProducts,
+  getProducts,
+} from "@/lib/firestore/products/read_server";
+import Header from "./components/Header";
+import CustomerReviews from "./components/CustomerReviews";
+import Brands from "./components/Brands";
+import { getBrands } from "@/lib/firestore/brands/read_server";
+import Footer from "./components/Footer";
+import FeaturedProductSlider from "./components/slider";
+
+export const dynamic = 'force-dynamic'
+
+export default async function Home() {
+  const [featuredProducts, collections, categories, products] =
+    await Promise.all([
+      getFeaturedProducts(),
+    ]);
+
+  return (
+    <main className="w-screen h-screen overflow-x-hidden overflow-y-auto">
+      <Header />
+      <FeaturedProductSlider featuredProducts={featuredProducts} />
+      <Footer />
+    </main>
+  );
+}

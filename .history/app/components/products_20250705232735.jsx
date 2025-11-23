@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { Button } from "@nextui-org/react";
+import { Heart } from "lucide-react";
+
+export default function ProductsGridView({ products }) {
+  return (
+    <section className="w-full flex justify-center">
+      <div className="flex flex-col gap-5 max-w-[900px] p-5">
+        <h1 className="text-center font-semibold text-lg">Products</h1>
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
+          {products?.map((item) => {
+            return <ProductCard product={item} key={item?.id} />;
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ProductCard({ product }) {
+  return (
+    <div className="flex flex-col gap-3 shadow p-4 rounded-lg h-">
+      <div className="relative w-full">
+        <img
+          src={product?.featureImageBase64}
+          className="rounded-lg h-48 sm:h-[4rem] w-full object-cover"
+          alt={product?.title}
+        />
+      </div>
+      <Link href={`/products/${product?.id}`}>
+        <h1 className="font-semibold line-clamp-2 text-sm">{product?.title}</h1>
+      </Link>
+      <div className="">
+        <h2 className="text-green-500 text-sm font-semibold">
+          Rs {product?.salePrice}{" "}
+          <span className="line-through text-xs text-gray-600">
+            Rs {product?.price}
+          </span>
+        </h2>
+      </div>
+      <p className="text-xs text-gray-500 line-clamp-2">
+        {product?.shortDescription}
+      </p>
+      <div className="flex items-center gap-4 w-full">
+        <div className="w-full">
+          <Link href={`/checkout?type=buynow&productId=${product?.id}`}>
+            <button className="flex-1 bg-blue-500 text-white px-4 py-2 rounded-lg text-xs w-full">
+              Buy Now
+            </button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+

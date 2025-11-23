@@ -1,0 +1,27 @@
+import {
+  getFeaturedProducts,
+  getProducts,
+} from "@/lib/firestore/products/read_server";
+import Header from "./components/Header";
+import FeaturedProductSlider from "./components/Sliders";
+import Collections from "./components/Collections";
+import { getCollections } from "@/lib/firestore/collections/read_server";
+import Categories from "./components/Categories";
+import { getCategories } from "@/lib/firestore/categories/read_server";
+import ProductsGridView from "./components/Products";
+import CustomerReviews from "./components/CustomerReviews";
+import { getBrands } from "@/lib/firestore/brands/read_server";
+
+export const dynamic = 'force-dynamic'
+
+export default async function Home() {
+  const [featuredProducts] =
+      getFeaturedProducts()
+
+  return (
+    <main className="w-screen h-screen overflow-x-hidden overflow-y-auto">
+      <Header />
+      <FeaturedProductSlider featuredProducts={featuredProducts} />
+    </main>
+  );
+}

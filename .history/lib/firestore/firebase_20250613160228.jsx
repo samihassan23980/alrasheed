@@ -1,0 +1,15 @@
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+const firebaseConfig = {
+  apiKey: "process.env.NEXT_PUBLIC_FIREBASE_API_KEY",
+  authDomain:   "process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN",
+  projectId:   "process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID",
+  storageBucket:   "process.env.",
+  messagingSenderId:   "process.env.",
+  appId:   "process.env."  ,
+  measurementId:   "process.env."
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);

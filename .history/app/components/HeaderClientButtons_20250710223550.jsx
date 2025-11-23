@@ -1,0 +1,46 @@
+"use client";
+
+import { useAuth } from "@/contexts/AuthContext";
+import { useUser } from "@/lib/firestore/user/read";
+import { Badge } from "@nextui-org/react";
+import { Heart, ShoppingCart } from "lucide-react";
+import Link from "next/link";
+
+export default function HeaderClientButtons() {
+  const { user } = useAuth();
+  const { data } = useUser({ uid: user?.uid });
+  return (
+    <div className="flex items-center gap-1">
+      <Link href={`/cart`}>
+      <div className="relative">
+        {(data?.carts?.length ?? 0) != 0 && (
+          <Badge
+            variant="solid"
+            size="sm"
+            className="text-white items-center justify-center flex bg-black text-[8px]"
+            content={data?.carts?.length ?? 0}
+            isInvisible={(data?.carts?.length ?? 0) === 0}
+            placement="top"
+          >
+            <div>
+            <button
+              title="My Cart"
+              className="h-8 w-8 flex justify-center items-center rounded-full hover:bg-gray-50"
+            >
+              <ShoppingCart size={14} />
+            </button>
+          </Badge>
+        )}
+        {(data?.carts?.length ?? 0) === 0 && (
+          <button
+            title="My Cart"
+            className="h-8 w-8 flex justify-center items-center rounded-full hover:bg-gray-50"
+          >
+            <ShoppingCart size={14} />
+          </button>
+        )}
+         </div>
+      </Link>
+    </div>
+  );
+}

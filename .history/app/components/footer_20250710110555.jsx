@@ -1,0 +1,45 @@
+import { Mail, MapPin, Phone } from "lucide-react";
+
+export default function Footer() {
+  return (
+    <footer className="bg-black text-white border-t border-gray-800 py-12 px-6 md:px-20">
+      {/* Top Section */}
+      <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-10 border-b border-gray-800 pb-10">
+        
+        {/* Brand Info */}
+        <div>
+          <h1 className=" sm:flex items-center justify-center text-3xl font-extrabold tracking-wider font-serif">SAAD LALA</h1>
+         <h2 className="text-sm sm:text-lg font-semibold italic px-6 text-gray-500 mt-0.5 sm:mt-1 tracking-wide">
+          Clothing Brand
+         </h2>
+          <p className="text-xs text-gray-400 mt-3 max-w-xs leading-relaxed">
+            Premium clothing brand blending tradition with modern elegance. Explore our exclusive collections!
+          </p>
+        </div>
+
+        {/* Contact Info */}
+        <div className="flex flex-col gap-4">
+          <div className="flex gap-3 items-center hover:text-gray-200 transition">
+            <Phone size={18} />
+            <span className="text-sm text-gray-300">+91 910 XXXXXXX</span>
+          </div>
+          <div className="flex gap-3 items-center hover:text-gray-200 transition">
+            <Mail size={18} />
+            <span className="text-sm text-gray-300">Saadlala@gmail.com</span>
+          </div>
+          <div className="flex gap-3 items-center hover:text-gray-200 transition">
+            <MapPin size={18} />
+            <span className="text-sm text-gray-300">Karachi, Pakistan</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Section */}
+      <div className="flex justify-center items-center pt-8 gap-3">
+        <p className="text-xs text-gray-500 tracking-wider">
+          © 2025 SAAD LALA. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+}
